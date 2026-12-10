@@ -1,0 +1,557 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath}
+\usepackage[hmargin=1.15in,vmargin=0.95in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bp}{\bar\partial}
+\newcommand{\artanh}{\operatorname{arctanh}}
+\title[Bergman distance at a Hartogs end]{Bergman distance at a rapidly thinning Hartogs end}
+\author[Zhijian Chen]{Zhijian Chen}
+\address{Institute of Mathematics, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China}
+\email{chenzhijian@amss.ac.cn}
+\hypersetup{pdfauthor={Zhijian Chen}}
+\date{}
+\subjclass[2020]{Primary 32F45, 32A25}
+\keywords{Bergman distance, Hartogs domain, weighted Bergman kernel}
+\begin{document}
+\begin{abstract}
+We determine the Bergman distance in the Hartogs domains of Chen and Xiong and their analogues with ball fibers in \(\mathbb C^m\). If \(L(r)=\log(e/(1-r^2))\) and the fiber over \(r\) has radius \(\exp(-L(r)^\alpha)\), \(\alpha>1\), the distance from the origin to \((r,0)\) is asymptotic to \(\sqrt{2m\alpha}\,L(r)^{(\alpha+1)/2}/(\alpha+1)\) as \(r\to1^-\). We also obtain an integral asymptotic for more general radial weights. The lower bound uses estimates for first derivatives of weighted Bergman functions that are uniform in the degree of the fiber monomial.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let \(\D\) denote the unit disc. Chen and Xiong \cite[Theorem~1.4]{CX}
+studied the Bergman distance from the origin to \((r,0)\) in the domain
+\[
+ \Omega=\bigl\{(z,w)\in\D\times\C:\ |w|<\exp[-L(|z|)^\alpha]\bigr\},
+ \qquad L(r)=\log\frac{e}{1-r^2},\qquad \alpha>1 .
+\]
+Write \(o=(0,0)\), \(p_r=(r,0)\), and let \(\delta_r\) be the Euclidean
+distance from \(p_r\) to the boundary. If \(h_r=\log(1/\delta_r)\),
+their estimate reads
+\[
+ c\,\frac{h_r^{1/\alpha}}{\log h_r}
+ \le d_{B,\Omega}(o,p_r)
+ \le C h_r^{(\alpha+1)/(2\alpha)} .
+\]
+They show that \(\delta_r\) is comparable to the fiber radius
+\cite[Lemma~7.2]{CX}, so the two bounds have orders \(L(r)/\log L(r)\)
+and \(L(r)^{(\alpha+1)/2}\), respectively. They ask for the optimal
+order. Their upper bound integrates a weighted Bergman metric on the
+zero section \cite[Lemma~7.3]{CX}. For the lower bound one must
+estimate lengths of paths that can travel close to the side of each
+fiber. Theorem~\ref{thm:power} proves that the radial upper bound gives
+the correct order and determines its leading coefficient.
+
+Write \(A^2(\Omega)\) for the space of square-integrable holomorphic
+functions on \(\Omega\), with Euclidean volume. The diagonal Bergman
+kernel is \(K_\Omega(p)=\sup_{\|f\|_{A^2(\Omega)}\le1}|f(p)|^2\).
+We use the length element
+\[
+ \beta_\Omega(p;v)^2
+  =\sum_{j,k}\frac{\partial^2\log K_\Omega}{\partial z_j\partial\bar z_k}(p)
+       v_j\overline{v_k}.
+\]
+Denote the induced distance by
+\(d_{B,\Omega}\), and normalize the Poincar\'e distance by
+\(d_\D(0,r)=\artanh r\). We write \(f\sim g\) if \(f/g\to1\).
+
+\begin{theorem}\label{thm:power}
+Let \(m\ge1\), \(\alpha>1\), and
+\[
+ \Omega_{\alpha,m}
+ =\{(z,w)\in\D\times\C^m:\ \|w\|<\exp[-L(|z|)^\alpha]\}.
+\]
+For \(o=(0,0)\) and \(p_r=(r,0)\), as \(r\to1^-\),
+\begin{equation}\label{eq:power}
+ d_{B,\Omega_{\alpha,m}}(o,p_r)
+ \sim \frac{\sqrt{2m\alpha}}{\alpha+1}\,L(r)^{(\alpha+1)/2}.
+\end{equation}
+The same asymptotic holds uniformly for endpoints \((z,w)\) with
+\(|z|=r\) and \(e^{L(r)^\alpha}\|w\|\le b\), for each fixed \(b<1\),
+\(b\ge0\). The Carath\'eodory and Kobayashi distances from \(o\) to
+\(p_r\) are both \(\artanh r\).
+\end{theorem}
+
+Here is a class of weights for which the same computation applies.
+Let \(F\in C^3([1,\infty),\R)\) satisfy
+\begin{equation}\label{eq:profile}
+ F'>0,\qquad F''\ge0,\qquad F'(t)\longrightarrow\infty,\qquad
+ F''(t)+|F'''(t)|\le C F'(t)\quad(t\ge1).
+\end{equation}
+Write
+\[
+ \phi(z)=F(L(|z|)),\qquad
+ \Omega=\{(z,w)\in\D\times\C^m:\ \|w\|<e^{-\phi(z)}\},
+ \qquad q(|z|)=\phi_{z\bar z}(z).
+\]
+The function \(\phi\) is subharmonic, and the bounded domain \(\Omega\)
+has a continuous negative plurisubharmonic exhaustion given by
+\[
+ \rho(z,w)=\max\{|z|^2-1,\ \log\|w\|+\phi(z)\}.
+\]
+The first term gives continuity at \(w=0\) and convergence to zero
+at the thin end. The second tends to zero on approach to the side
+of a fiber over an interior base point. Put
+\[
+ D_m(r)=\int_0^r\sqrt{2m\,q(u)}\,du .
+\]
+
+\begin{theorem}\label{thm:general}
+Under \eqref{eq:profile}, \(D_m(r)\to\infty\) as \(r\to1^-\), and
+\[
+ d_{B,\Omega}(o,(z,w))\sim D_m(|z|)
+ \quad\text{if}\quad
+ |z|\to1,\qquad \artanh(e^{\phi(z)}\|w\|)=o(D_m(|z|)).
+\]
+Over the whole fiber one has
+\begin{equation}\label{eq:horizontal}
+ \beta_\Omega\bigl((z,w);(\xi,\eta)\bigr)^2
+ \ \ge\ (1-o(1))\,2m\,q(|z|)\,|\xi|^2 ,
+\end{equation}
+where the error tends to zero uniformly in \(w,\xi,\eta\) as \(|z|\to1\).
+For \(w=0\) and \(\eta=0\) the two sides are asymptotically equal.
+\end{theorem}
+
+\subsection*{Hyperconvexity and the distance to the boundary}
+B{\l}ocki and Pflug \cite{BP} and Herbort \cite{Her}, independently,
+proved Bergman completeness for bounded hyperconvex domains. Thus
+\(d_{B,\Omega}(o,p)\to\infty\) as \(p\) tends to the boundary of any
+of the domains above. A finer question concerns the rate in terms of
+\(\delta(p)=\operatorname{dist}(p,\partial\Omega)\). For a bounded
+pseudoconvex domain with \(C^2\) boundary, B{\l}ocki
+\cite[(1.3)]{Blo} obtained the lower bound \(c h/\log h\), where
+\(h=\log(1/\delta(p))\). Chen \cite[Corollary~1.8]{Chen} established
+the same bound when the hyperconvexity index is positive, i.e., when
+there is a negative plurisubharmonic exhaustion \(v\) with
+\(-v\le C\delta^\gamma\) for some \(\gamma>0\).
+
+The domains of Theorem~\ref{thm:general} have hyperconvexity index
+zero. Indeed, on the circle \(|z|=1/2\) the supremum of \(v(z,0)\)
+is strictly negative. Comparison with \(A\log|z|\) on
+\(1/2<|z|<1\), for a sufficiently small \(A>0\), gives
+\(-v(r,0)\ge A\log(1/r)\). On the other hand
+\(\delta(p_r)\le e^{-F(L(r))}\). By \eqref{eq:profile}, \(F(t)/t\to\infty\),
+so \(\delta(p_r)^\gamma=o(1-r)\) for every \(\gamma>0\). This excludes
+the power bound on \(v\). Chen and Xiong \cite[Theorem~1.1]{CX} derive
+boundary rates from more general decay assumptions on an exhaustion.
+Our formula at the thin end uses the variation of the fiber radius
+itself, through \(q=\phi_{z\bar z}\).
+
+\subsection*{Weighted kernels and the base direction}
+The construction of Forelli and Rudin \cite{FR} relates integration on
+a ball to weighted integration on a lower-dimensional ball. For a
+variable fiber radius, Ligocka's kernel formula \cite[Proposition~0]{Lig}
+expresses \(K_\Omega\) in terms of the disc kernels for the weights
+\(e^{-2s\phi}\), \(s=m,m+1,\ldots\). On the zero section only \(s=m\)
+appears. Every fiber degree contributes at a general point. This is
+why a bound for the term \(s=m\) alone gives no control of a competing
+path.
+
+The scale \((\Delta\phi)^{-1/2}\) appears in the sampling and
+interpolation theorems of Borichev, Dhuez and Kellay \cite{BDK}.
+For high powers of a smooth defining weight, Engli\v{s} \cite{Eng}
+obtained a kernel expansion at a fixed interior point, with leading
+coefficient given by the complex Hessian of its potential. For
+potentials on the ball whose Hessian is comparable with that of
+\((1-|z|^2)^{-\gamma}\), \(\gamma>0\), Hu, Wang and Zeng
+\cite[\S1.2]{HWZ} proved two-sided near-diagonal bounds and
+off-diagonal decay. The radial model in that comparison corresponds
+here to \(F(t)=e^{\gamma(t-1)}\). In the family \(F(t)=t^\alpha\) the
+Hessian has a logarithmic correction to \((1-|z|^2)^{-2}\).
+We obtain the value and first-derivative extremals with their leading
+constants as the base point tends to the boundary, uniformly for all
+\(s\ge1\). Summing their contributions gives a bound on the base
+component of every tangent vector over a fiber.
+
+\section{Weighted values and first derivatives}\label{sec:jet}
+
+Give \(A_s=\mathcal O(\D)\cap L^2(\D,e^{-2s\phi}dA)\) its weighted
+norm, where \(dA\) is ordinary area. For \(a\in\D\) let
+\[
+ K_s(a)=\sup_{\|f\|_{A_s}\le1}|f(a)|^2,\qquad
+ J_s(a)=\sup_{\substack{\|f\|_{A_s}\le1\\ f(a)=0}}|f'(a)|^2 .
+\]
+\begin{lemma}\label{lem:jets}
+For \(s\ge1\) put \(\tau=(2s q(|a|))^{-1/2}\). Uniformly in \(s\), as
+\(|a|\to1\),
+\[
+ K_s(a)=(1+o(1))\frac{e^{2s\phi(a)}}{\pi\tau^2},
+ \qquad
+ J_s(a)=(1+o(1))\frac{e^{2s\phi(a)}}{\pi\tau^4}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(\delta=1-|a|^2\) and \(t=L(|a|)\). Differentiation gives
+\begin{equation}\label{eq:q}
+ q(|a|)=\frac{F'(t)+|a|^2 F''(t)}{\delta^2}.
+\end{equation}
+In particular, \(\tau/\delta=O(F'(t)^{-1/2})\), uniformly in \(s\).
+On \(|z-a|\le\delta/8\), \(1-|z|^2\) is comparable with \(\delta\)
+and \(|L(|z|)-t|\) is bounded. Since \(|(\log F')'|\le C\),
+\(F'(L(|z|))\le C_1 F'(t)\) there. The first three real derivatives
+of \(L(|z|)\) have norms bounded by \(C_j\delta^{-j}\) for \(j=1,2,3\).
+Consequently \eqref{eq:profile} gives
+\[
+ \sup_{|z-a|\le\delta/8}|D^3\phi(z)|\le C_2 F'(t)\delta^{-3}.
+\]
+
+Use the coordinate \(u=(z-a)/\tau\) on \(U=(\D-a)/\tau\). Subtract
+the harmonic terms through degree two by putting
+\begin{align*}
+ H(u)&=2s\tau\phi_z(a)u+s\tau^2\phi_{zz}(a)u^2,\\
+ W(u)&=2s\{\phi(a+\tau u)-\phi(a)\}-2\operatorname{Re} H(u).
+\end{align*}
+Multiplication by \(e^{-H}\) is a holomorphic change of frame. If
+\(g(u)=f(a+\tau u)e^{-H(u)}\), then
+\begin{equation}\label{eq:change}
+ \|f\|_{A_s}^2=e^{-2s\phi(a)}\tau^2
+       \int_U|g|^2e^{-W}\,dA .
+\end{equation}
+The remaining quadratic term in \(W\) is
+\(2s\tau^2\phi_{z\bar z}(a)|u|^2=|u|^2\).
+Put \(N=sF'(t)\), so \(\tau/\delta\le(2N)^{-1/2}\). If \(R\ge1\)
+and \(8R\tau\le\delta/8\), the closed disc \(|u|\le8R\) lies in \(U\).
+By the third derivative bound and Taylor's formula,
+\begin{equation}\label{eq:gaussian}
+ \sup_{|u|\le8R}\big|W(u)-|u|^2\big|\le CR^3N^{-1/2},\qquad
+ \sup_{|u|\le8R}|W_{u\bar u}(u)-1|\le CRN^{-1/2}.
+\end{equation}
+Indeed \(s\tau^3 F'(t)\delta^{-3}\le C N^{-1/2}\), and the powers of
+\(R\) are the degrees of the two Taylor remainders. Everywhere on \(U\)
+we have \(W_{u\bar u}(u)=2s\tau^2 q(|a+\tau u|)>0\).
+
+Let \(I_0(a,s)\) be the infimum of the squared norms in
+\(L^2(U,e^{-W}dA)\) over holomorphic \(g\) with \(g(0)=1\). Define
+\(I_1(a,s)\) by prescribing \(g(0)=0\) and \(g'(0)=1\). One has
+\(g(0)=f(a)\), and \(g'(0)=\tau f'(a)\) when \(f(a)=0\).
+By \eqref{eq:change}, the reciprocals of \(K_s\) and \(J_s\) are
+therefore
+\[
+ K_s(a)^{-1}=e^{-2s\phi(a)}\tau^2 I_0(a,s),\qquad
+ J_s(a)^{-1}=e^{-2s\phi(a)}\tau^4 I_1(a,s).
+\]
+To estimate these two integrals take \(N\) large and set
+\[
+ R=(2\log N)^{1/2},\qquad E_N=CR^3N^{-1/2}.
+\]
+Then \(8R\tau\le\delta/8\) and \(E_N\to0\).
+Each admissible \(g\) has the expansion
+\(g(u)=u^j+O(u^{j+1})\). On \(|u|<R\), the Taylor monomials are
+orthogonal for the Gaussian weight. Thus
+\[
+ I_j\ge e^{-E_N}\int_{|u|<R}|u|^{2j}e^{-|u|^2}\,dA
+ \ge \pi e^{-E_N}\bigl(1-(1+R^2)e^{-R^2}\bigr).
+\]
+Here \(\int_\C |u|^{2j}e^{-|u|^2}\,dA=\pi\) for \(j=0,1\).
+For the reverse inequality, fix a smooth radial cutoff \(0\le\chi\le1\)
+equal to one on \(|u|\le1\) and zero on \(|u|\ge2\).
+Start with \(g_R=u^j\chi(u/R)\), and seek a correction of the form
+\(v=(u/(8R))^2h\), so that its first two Taylor coefficients vanish
+if \(h\) is holomorphic near zero. To control \(v\) throughout \(U\), put
+\[
+ B(u)=W(u)-4\bigl(1-\chi(u/(4R))\bigr)\log\frac{|u|}{8R}.
+\]
+The second term is defined to be zero on \(|u|\le4R\), so \(B\) is
+\(C^2\) on \(U\). Outside the annulus \(4R\le|u|\le8R\) its complex
+Hessian equals that of \(W\). On the annulus \(B-W\) is a fixed
+smooth function of \(u/R\), so \(|(B-W)_{u\bar u}|\le C/R^2\).
+By \eqref{eq:gaussian}, \(W_{u\bar u}\ge3/4\) on \(|u|\le8R\) for
+\(N\) large. Taking \(C/R^2\le1/4\) gives \(B_{u\bar u}>0\) on
+\(U\) and \(B_{u\bar u}\ge1/2\) on \(|u|\le8R\). Moreover
+\[
+ \left|\frac{u}{8R}\right|^4 e^{-W}
+ =\left|\frac{u}{8R}\right|^{4\chi(u/(4R))}e^{-B}
+ \le e^{-B} .
+\]
+The factor on the right is at most one for \(0<|u|\le8R\) and is
+identically one beyond \(8R\). This controls the correction over all of
+\(U\).
+Write \(b=(8R/u)^2\partial_{\bar u}g_R\), extended by zero near
+the origin. Its support is in \(R\le|u|\le2R\) and
+\(|b|\le C R^{j-1}\). The one-variable form of H\"ormander's estimate
+\cite{Hor} gives a solution of \(\partial_{\bar u}h=b\) on all of \(U\) with
+\[
+ \int_U |h|^2e^{-B}\,dA
+ \le\int_U \frac{|b|^2}{B_{u\bar u}}e^{-B}\,dA
+ \le C R^{2j} e^{-R^2+E_N}.
+\]
+Only the curvature on the support of \(b\) enters the last bound, and
+\(B=W\) there. For completeness, write \(\|\cdot\|_B\) for the norm in
+\(L^2(U,e^{-B}dA)\). The formal adjoint of \(D=\partial_{\bar u}\)
+in this norm is \(D_B^*v=-\partial_u v+B_uv\). For \(v\in C_c^\infty(U)\),
+integration by parts gives
+\[
+ \|D_B^*v\|_B^2=\|Dv\|_B^2+
+       \int_U B_{u\bar u}|v|^2 e^{-B}\,dA .
+\]
+By Cauchy--Schwarz the rule
+\(D_B^*v\mapsto\int_U b\,\overline v e^{-B}\,dA\)
+defines a bounded conjugate-linear functional on the range of these
+test functions. Its squared norm is at most
+\(\int_U |b|^2 e^{-B}/B_{u\bar u}\,dA\).
+Riesz representation on the closure of this range gives \(h\) with
+the asserted norm and \(Dh=b\) in distributions.
+Since \(b=0\) near the origin, \(h\) is holomorphic
+there. Consequently \(g_R-v\) is holomorphic on \(U\), has the
+prescribed value at zero and, when \(j=1\), the prescribed derivative. Thus
+\[
+ I_j^{1/2}\le \|g_R\|_{L^2(e^{-W})}+\|v\|_{L^2(e^{-W})}
+ \le e^{E_N/2}\bigl(\sqrt{\pi}+C R^j e^{-R^2/2}\bigr).
+\]
+Together with the lower bound, this gives
+\[
+ I_j=\pi\bigl(1+O((1+\log N)^{3/2}/\sqrt N)\bigr),\qquad j=0,1.
+\]
+Since \(N\ge F'(L(|a|))\to\infty\) as \(|a|\to1\), the relative
+errors tend to zero uniformly over all \(s\ge1\).
+\end{proof}
+
+\section{The Bergman metric over the fiber}\label{sec:horizontal}
+
+All the kernels below are evaluated on the diagonal. Put
+\[
+ P_m(t)=\frac{m+t}{(1-t)^{m+2}},
+ \qquad t=e^{2\phi(z)}\|w\|^2 .
+\]
+\begin{proposition}\label{prop:metric}
+As \(|z|\to1\), uniformly for \(w\) in the entire fiber,
+\begin{equation}\label{eq:kernel}
+ K_\Omega(z,w)=(1+o(1))\frac{2m!}{\pi^{m+1}}\,
+ q(|z|)e^{2m\phi(z)}P_m(t).
+\end{equation}
+In the same region, for all \((\xi,\eta)\in\C\times\C^m\),
+\begin{equation}\label{eq:metric}
+ \beta_\Omega((z,w);(\xi,\eta))^2
+ \ge (1-o(1))\,2q(|z|)\left(m+\frac{tP'_m(t)}{P_m(t)}\right)|\xi|^2 .
+\end{equation}
+At \((z,0)\) one has the identity
+\(\beta_\Omega((z,0);(\xi,0))^2=|\xi|^2 J_m(z)/K_m(z)\).
+\end{proposition}
+\begin{proof}
+Expand a Bergman function as \(\sum_\nu w^\nu f_\nu(z)\), where
+\(\nu\) ranges over nonnegative multi-indices of length \(m\). Fiber
+integration makes the summands orthogonal and gives
+\[
+ \|w^\nu f_\nu\|^2=c_\nu\|f_\nu\|^2_{A_{m+|\nu|}},
+ \qquad c_\nu=\frac{\pi^m\nu!}{(m+|\nu|)!}.
+\]
+Here \(c_\nu\) is the integral of \(|w^\nu|^2\) over the unit ball.
+On the fiber over \(z\), substituting \(w=e^{-\phi(z)}v\) gives
+\[
+ \int_{\|w\|<e^{-\phi(z)}} |w^\nu|^2\,dV(w)
+ = e^{-2(m+|\nu|)\phi(z)}
+   \int_{\|v\|<1}|v^\nu|^2\,dV(v) .
+\]
+Orthogonality follows by rotating each fiber coordinate separately.
+The coefficients \(f_\nu(z)=(\partial_w^\nu f)(z,0)/\nu!\) are
+holomorphic. Taylor expansion on smaller concentric fiber balls and
+monotone convergence of the sums of squared norms give
+\(\|f\|^2=\sum_\nu c_\nu\|f_\nu\|^2_{A_{m+|\nu|}}\).
+Conversely, a summable sequence of these squared norms gives convergent
+partial sums in \(A^2(\Omega)\), which is complete. Evaluation on a
+Hilbert direct sum has squared norm equal to the sum of the squared
+norms on the summands. Grouping by degree and using
+\(\sum_{|\nu|=j}|w^\nu|^2/\nu!=\|w\|^{2j}/j!\), one gets
+\begin{equation}\label{eq:series}
+ K_\Omega(z,w)=\sum_{j\ge0} b_j\|w\|^{2j} K_{j+m}(z),
+ \qquad b_j=\frac{m!}{\pi^m}\binom{m+j}{m}.
+\end{equation}
+By Lemma~\ref{lem:jets} each \(K_s(z)\) is \(2sq(|z|)e^{2s\phi(z)}/\pi\)
+times \(1+o(1)\), with a common bound for the relative error. We may
+thus sum term by term in \eqref{eq:series} up to the same relative error.
+Since
+\[
+ \sum_{j\ge0}\binom{m+j}{m}(m+j)t^j
+ =\left(m+t\frac{d}{dt}\right)(1-t)^{-m-1}=P_m(t),
+\]
+we obtain \eqref{eq:kernel}.
+
+We use the extremal formula for the Bergman metric
+\begin{equation}\label{eq:extremal}
+ \beta_\Omega(p;v)^2
+ = K_\Omega(p)^{-1}
+   \sup_{\substack{f(p)=0\\\|f\|_{A^2(\Omega)}\le1}}|df_p(v)|^2.
+\end{equation}
+This is the differential form of Kobayashi's projective realization
+of the Bergman metric \cite{Kob}. Indeed, for an orthonormal basis
+\((e_k)\) put \(E=(e_k(p))\) and \(E_v=(de_k(p)v)\).
+Differentiating \(\log\|E\|^2\) gives
+\(\|\operatorname{pr}_{E^\perp}E_v\|^2/\|E\|^2\). Evaluation against
+unit coefficient sequences representing functions vanishing at \(p\)
+gives the same quotient on the right-hand side of \eqref{eq:extremal}.
+
+Take \(p=(z,w)\) and \(v=(\xi,\eta)\). Among the functions in
+\eqref{eq:extremal}, consider those for which \(f_\nu(z)=0\) for
+every \(\nu\). For such a function
+\[
+ df_p(v)=\sum_\nu w^\nu f_\nu'(z)\,\xi .
+\]
+All terms containing \(\eta\) vanish. On this smaller space the squared
+norm of the derivative is therefore
+\[
+ |\xi|^2\sum_{j\ge0} b_j\|w\|^{2j}J_{j+m}(z).
+\]
+Applying the two estimates of Lemma~\ref{lem:jets} separately to this
+sum and to \eqref{eq:series} yields the ratio of the series with
+coefficients \(\binom{m+j}{m}(m+j)^2\) and
+\(\binom{m+j}{m}(m+j)\), multiplied by
+\((1-o(1))2q(|z|)|\xi|^2\). This is \eqref{eq:metric}.
+When \(w=0\), evaluation and pure base differentiation both depend only
+on \(f_0\), giving the asserted identity.
+\end{proof}
+
+\section{Distances to the thin end}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+By \eqref{eq:q}, \(\sqrt{q(r)}\ge \sqrt{F'(1)}/(1-r^2)\), so that
+\(D_m(r)\to\infty\). Since \(P'_m(t)>0\), Proposition~\ref{prop:metric}
+and Lemma~\ref{lem:jets} give \eqref{eq:horizontal} with asymptotic
+equality for the pure base direction on the zero section.
+
+Fix \(0<\varepsilon<1\), and choose \(r_0<1\) so that
+\(\beta_\Omega\ge (1-\varepsilon)\sqrt{2m\,q(|z|)}\,|dz|\)
+over \(|z|\ge r_0\). Any piecewise smooth path from \(o\) to \((z,w)\)
+with \(|z|=r>r_0\) has a final subarc from \(|z|=r_0\) to \(|z|=r\).
+Writing \(u\) for its base radius and using \(|du|\le |dz|\), we
+can integrate \(|dD_m(u)|\), which dominates the difference of
+\(D_m\) at the two endpoints even when the path turns back. This gives
+the length bound
+\[
+ (1-\varepsilon)\int_{r_0}^r\sqrt{2m\,q(u)}\,du .
+\]
+For the upper bound to \((z,0)\) take the radial path in the zero
+section. Its length is at most a fixed constant on \(|z|\le r_0\)
+plus \((1+\varepsilon)(D_m(r)-D_m(r_0))\), increasing \(r_0\) if
+necessary. Rotation invariance makes the bound independent of
+\(\arg z\). We conclude that \(d_{B,\Omega}(o,(z,0))\sim D_m(r)\).
+
+It remains to estimate the length from \((z,0)\) to \((z,w)\) within
+its fiber. For \(w\ne0\) put \(e=w/\|w\|\) and
+\(\iota_{z,e}(\lambda)=(z,e^{-\phi(z)}\lambda e)\), \(\lambda\in\D\).
+With \(t=|\lambda|^2\) the restricted kernel is \(S_z(t)=\sum_{j\ge0}B_j(z)t^j\),
+where \eqref{eq:series} gives \(B_j(z)=b_je^{-2j\phi(z)}K_{j+m}(z)\).
+Writing \(p_j=\binom{m+j}{m}(m+j)\) and
+\(A(z)=2m!q(|z|)e^{2m\phi(z)}/\pi^{m+1}\), we have
+\[
+ \sup_{j\ge0}\left|\frac{B_j(z)}{A(z)p_j}-1\right|\to0
+ \quad\text{as }|z|\to1.
+\]
+This coefficient estimate also controls the metric as \(t\) approaches
+one. For a power series \(S(t)=\sum_{j\ge0}a_jt^j\) with positive
+coefficients and radius of convergence at least one, let
+\(G_S(t)=(t(\log S)'(t))'\). Multiplication of the absolutely
+convergent differentiated series for \(0<t<1\) gives
+\begin{equation}\label{eq:variance}
+ G_S(t)=\frac{1}{2tS(t)^2}\sum_{j,k\ge0}
+                   (j-k)^2 a_ja_k t^{j+k}.
+\end{equation}
+At \(t=0\) its continuous value is \(a_1/a_0\). For
+\(S=S_z\), \(G_S\) is the coefficient of the pullback metric
+\(\iota_{z,e}^*\beta_\Omega^2\) multiplying \(|d\lambda|^2\).
+Suppose the coefficient error above is at most \(\varepsilon<1\).
+Every term in the numerator and denominator of \eqref{eq:variance}
+is nonnegative, so \(G_{S_z}/G_{P_m}\) lies between
+\(((1-\varepsilon)/(1+\varepsilon))^2\) and its reciprocal, uniformly
+on \(0\le t<1\). From the explicit formula for \(P_m\) it follows that
+\[
+ G_{S_z}(t)=(1+o(1))\left(\frac{m}{(m+t)^2}
+                              +\frac{m+2}{(1-t)^2}\right).
+\]
+In particular \(G_{S_z}(t)\le C_m/(1-t)^2\) for \(|z|\) near one.
+Integration along the real segment \(0\le\lambda\le e^{\phi(z)}\|w\|\)
+bounds its length by \(C\,\artanh(e^{\phi(z)}\|w\|)\). Hence
+\[
+ d_{B,\Omega}(o,(z,w))
+ \le d_{B,\Omega}(o,(z,0))+C\,\artanh(e^{\phi(z)}\|w\|).
+\]
+Under the hypothesis on the endpoint the second term is \(o(D_m(r))\).
+The lower bound applies to every path to the same endpoint. Both
+estimates are uniform, for example on the sets
+\(\{|z|=r,\ \artanh(e^{\phi(z)}\|w\|)\le\epsilon(r)D_m(r)\}\) for
+any positive \(\epsilon(r)\to0\). This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+For \(F(t)=t^\alpha\), \eqref{eq:profile} holds and \eqref{eq:q} gives
+\[
+ \sqrt{2m\,q(u)}
+ =\frac{\sqrt{2m\alpha}\,L(u)^{(\alpha-1)/2}}{1-u^2}
+   \left(1+\frac{(\alpha-1)u^2}{L(u)}\right)^{1/2}.
+\]
+As \(L'(u)=2u/(1-u^2)\), integration gives
+\(D_m(r)\sim \sqrt{2m\alpha}\,L(r)^{(\alpha+1)/2}/(\alpha+1)\).
+Apply Theorem~\ref{thm:general}. Finally \(z\mapsto(z,0)\) has
+holomorphic left inverse \((z,w)\mapsto z\). Distance contraction
+for these two maps gives equality with the Poincar\'e distance for
+both the Carath\'eodory and the Kobayashi distances on the zero section.
+\end{proof}
+
+To express the answer in the boundary distance used in \cite{CX}, let
+\(\delta_r=\operatorname{dist}(p_r,\partial\Omega_{\alpha,m})\) and
+\(R_r=\exp[-L(r)^\alpha]\). A boundary point in the fiber over \(r\)
+gives \(\delta_r\le R_r\). For \(|z-r|\le R_r\), differentiation gives
+\[
+ |L(|z|)^\alpha-L(r)^\alpha|
+ \le C\,R_r\frac{L(r)^{\alpha-1}}{1-r^2}=o(1),
+\]
+since \(R_r=o((1-r^2)^N)\) for each fixed \(N>0\). Every boundary
+point in this base disc therefore has fiber norm at least
+\((1-o(1))R_r\), while the other boundary points are at least \(R_r\)
+away in the base direction. Thus \(\delta_r\sim R_r\), and
+\[
+ \lim_{r\to1^-}
+ \frac{d_{B,\Omega_{\alpha,m}}(o,p_r)}
+      {(\log(1/\delta_r))^{(\alpha+1)/(2\alpha)}}
+   =\frac{\sqrt{2m\alpha}}{\alpha+1}.
+\]
+In particular the quotient of the Bergman distance by the Kobayashi
+distance on this radius tends to infinity, since \(\artanh r\sim L(r)/2\).
+
+\begin{thebibliography}{99}
+\bibitem{Blo} Z. B{\l}ocki,
+\href{https://gamma.im.uj.edu.pl/~blocki/publ/bg.pdf}{\emph{The Bergman metric and the pluricomplex Green function}},
+Trans. Amer. Math. Soc. \textbf{357} (2005), 2613--2625.
+\bibitem{BP} Z. B{\l}ocki and P. Pflug,
+\href{https://doi.org/10.1017/S0027763000025265}{\emph{Hyperconvexity and Bergman completeness}},
+Nagoya Math. J. \textbf{151} (1998), 221--225.
+\bibitem{BDK} A. Borichev, R. Dhuez and K. Kellay,
+\href{https://doi.org/10.1016/j.jfa.2006.09.002}{\emph{Sampling and interpolation in large Bergman and Fock spaces}},
+J. Funct. Anal. \textbf{242} (2007), 563--606.
+\bibitem{Chen} B.-Y. Chen,
+\href{https://arxiv.org/abs/1610.07016}{\emph{Bergman kernel and hyperconvexity index}},
+Anal. PDE \textbf{10} (2017), 1429--1454.
+\bibitem{CX} B.-Y. Chen and Y. Xiong,
+\emph{Quantitative hyperconvexity and the Bergman distance},
+\href{https://arxiv.org/abs/2610.34339v1}{arXiv:2610.34339v1}, 2026.
+\bibitem{Eng} M. Engli\v{s},
+\href{https://doi.org/10.1006/jfan.2000.3642}{\emph{A Forelli--Rudin construction and asymptotics of weighted Bergman kernels}},
+J. Funct. Anal. \textbf{177} (2000), 257--281.
+\bibitem{FR} F. Forelli and W. Rudin,
+\emph{Projections on spaces of holomorphic functions in balls},
+Indiana Univ. Math. J. \textbf{24} (1974/75), 593--602.
+\bibitem{Her} G. Herbort,
+\href{https://link.springer.com/article/10.1007/PL00004754}{\emph{The Bergman metric on hyperconvex domains}},
+Math. Z. \textbf{232} (1999), 183--196.
+\bibitem{Hor} L. H\"ormander, \emph{\(L^2\) estimates and existence theorems
+for the \(\bar\partial\) operator}, Acta Math. \textbf{113} (1965), 89--152.
+\bibitem{HWZ} Z. Hu, X. Wang and Z. Zeng,
+\emph{Bergman kernel estimates and boundary densities for nonradial exponential Bergman spaces on the unit ball},
+\href{https://arxiv.org/abs/2612.05630}{arXiv:2612.05630}, 2026.
+\bibitem{Kob} S. Kobayashi,
+\href{https://doi.org/10.1090/S0002-9947-1959-0112162-5}{\emph{Geometry of bounded domains}},
+Trans. Amer. Math. Soc. \textbf{92} (1959), 267--290.
+\bibitem{Lig} E. Ligocka,
+\href{https://doi.org/10.4064/sm-94-3-257-272}{\emph{On the Forelli--Rudin construction and
+weighted Bergman projections}}, Studia Math. \textbf{94} (1989), 257--272.
+\end{thebibliography}
+\end{document}
